@@ -1,0 +1,79 @@
+% =====================================================================
+% common/gter-preamble.tex  -  preambolo comune delle presentazioni GTER
+%
+% Uso, dal wrapper di un modulo (o dallo standalone di una sezione):
+%
+%   \documentclass{beamer}
+%   \makeatletter\def\input@path{{../common/}{./}}\makeatother
+%   \input{gter-preamble}
+%   \graphicspath{{./pics/}{../common/pics/}{./}}   % specifico del modulo
+%   \title{...}  \subtitle{...}  \date{...}         % specifici del modulo
+%
+% \author, \institute e \logo hanno qui un valore di default: il wrapper
+% puo' sovrascriverli (ad esempio \author) dopo aver incluso questo file.
+%
+% Regola: ogni pacchetto o macro nuova si aggiunge SOLO in questo file
+% (tramite pull request). Le sezioni dipendono da qui per i colori
+% (gter, lightred, aqua, ...) e dal tema GTER.
+% =====================================================================
+
+\mode<presentation>
+
+% --- Pacchetti --------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage[english,italian]{babel} % lingua principale: l'ultima (italian)
+\usepackage{beamerthemeshadow}
+\usepackage{ulem}        % senza [normalem] ridefinisce \emph in sottolineato
+\usepackage{courier}
+\usepackage{tikz}        % [fase B] non usato nelle sezioni attuali
+\usepackage{listings}    % [fase B] non usato nelle sezioni attuali
+\usepackage{amsfonts}
+\usepackage{fontawesome5} % [fase B] non usato nelle sezioni attuali
+\usepackage{color,soul}  % [fase B] soul non usato nelle sezioni attuali
+\usepackage{fourier}     % font delle formule (era solo in mod02)
+\usepackage{amssymb}     % (era solo in mod02)
+\usepackage{multicol}    % [fase B] non usato nelle sezioni attuali
+\usepackage{datetime}    % [fase B] non usato nelle sezioni attuali
+
+% --- Tema -------------------------------------------------------------
+\usetheme{GTER}
+\useinnertheme{rectangles}
+\usecolortheme[RGB={151,215,0}]{structure}
+
+\setbeamercovered{transparent}
+\setbeamerfont{frametitle}{size=\small,series=\bfseries}
+\setbeamercolor{frametitle}{bg=gter!}
+
+% --- Colori -----------------------------------------------------------
+\definecolor{lightred}{rgb}{0.94,0.04,0.04}
+\definecolor{aqua}{rgb}{0.00,0.80,1.00}
+\definecolor{lightgreen}{rgb}{0.01,0.40,0.03}
+\definecolor{limegreen}{rgb}{0.61,1.00,0.10}
+\definecolor{peach}{rgb}{1.01,0.85,0.72}
+\definecolor{purple}{rgb}{0.93,0.51,0.93}
+\definecolor{indianyellow}{rgb}{0.98,0.75,0.30}
+\definecolor{brick}{rgb}{0.70,0.13,0.13}
+\definecolor{springsteen}{rgb}{0.00,0.49,0.19}
+\definecolor{gter}{RGB}{151,215,0}   % verde GTER
+\definecolor{lightorange}{rgb}{1.01,0.50,0.00}
+\definecolor{royalblue}{rgb}{0.25,0.41,1.00}
+\definecolor{lightgray}{rgb}{0.94,0.94,0.94}
+
+\hypersetup{colorlinks,linkcolor=lightgray,urlcolor=springsteen}
+
+% --- Valori di default (sovrascrivibili dal wrapper) -------------------
+\author[]{Relatore: Nome docente}
+\institute[shortinst]{Gter s.r.l. - Innovazione in Geomatica Gnss e Gis}
+\logo{\includegraphics[height=0.5 cm]{Gter.png}}
+
+% Mese e anno della compilazione, in italiano (es. "dicembre 2026")
+\newcommand{\gtermesanno}{%
+  \ifcase\month\or gennaio\or febbraio\or marzo\or aprile\or maggio\or giugno\or
+  luglio\or agosto\or settembre\or ottobre\or novembre\or dicembre\fi~\the\year}
+
+% --- Disattivato: larghezza dei blocchi esempio (era solo in mod01) ----
+% Nessuna sezione attuale usa exampleblock; riattivare se serve.
+% \addtobeamertemplate{block example begin}{%
+%     \setlength{\textwidth}{0.5\textwidth}
+% }{}
